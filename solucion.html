@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Javascript</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!--/*1. Temas de consulta para afianzar conocimientos
+El aprendiz debe revisar y tomar apuntes de los siguientes conceptos antes de iniciar los
+ejercicios:
+1. ¿Qué significa que JavaScript sea interpretado y tipado dinámico?
+respuesta: JavaScript es un lenguaje interpretado, lo que significa que el código se ejecuta línea por línea sin necesidad de una compilación previa. Además, es tipado dinámico, lo que quiere decir que las variables no tienen un tipo de dato fijo y pueden cambiar de tipo durante la ejecución del programa.
+2. Diferencias entre var, let y const.
+respuesta: 'var' tiene un alcance de función y puede ser redeclarada y actualizada. 'let' tiene un alcance de bloque, no puede ser redeclarada en el mismo ámbito pero puede ser actualizada. 'const' también tiene un alcance de bloque, no puede ser redeclarada ni actualizada, y debe ser inicializada al momento de su declaración.
+3. Operadores aritméticos y de comparación.
+respuesta: Los operadores aritméticos incluyen + (suma), - (resta), * (multiplicación), / (división), % (módulo) y ** (exponenciación). Los operadores de comparación incluyen == (igualdad), === (igualdad estricta), != (desigualdad), !== (desigualdad estricta), > (mayor que), < (menor que), >= (mayor o igual que) y <= (menor o igual que).
+4. Tipos de datos primitivos y objetos.
+respuesta: Los tipos de datos primitivos en JavaScript incluyen: string (cadenas de texto), number (números), boolean (verdadero/falso), null (ausencia intencional de valor), undefined (variable no inicializada), bigint (números enteros grandes) y symbol (valores únicos e inmutables). Los objetos son colecciones de propiedades y pueden incluir arrays, funciones y otros objetos.
+5. Funciones: declaración, parámetros, retorno y scope.
+respuesta: Una función en JavaScript se declara usando la palabra clave 'function', seguida del nombre de la función, paréntesis para los parámetros y llaves para el cuerpo de la función. Los parámetros son variables que se pasan a la función para que pueda trabajar con ellas. El valor de retorno es lo que la función devuelve al finalizar su ejecución, usando la palabra clave 'return'. El scope (alcance) determina la visibilidad de las variables; las variables declaradas dentro de una función tienen un scope local, mientras que las declaradas fuera tienen un scope global.
+6. Arrays y métodos básicos (push(), pop(), length, etc.).
+respuesta: Un array es una colección ordenada de elementos que pueden ser de cualquier tipo de dato. Algunos métodos básicos de los arrays incluyen:
+7. Objetos literales y la palabra clave this.
+respuesta: Un objeto literal es una colección de pares clave-valor definidos entre llaves {}. La palabra clave 'this' se refiere al contexto en el que se está ejecutando el código, generalmente al objeto que contiene el método que se está invocando.*/
+/*2. ejercicios basicos*/
+/*variables de operacion
+let a = 10;
+let b = 3;
+let suma = a + b;
+let resta = a - b;
+let multiplicacion = a * b;
+let division = a / b;
+console.log("Suma:", suma);
+console.log("Resta:", resta);
+console.log("Multiplicación:", multiplicacion);
+console.log("División:", division);
+//tipos de datos
+let nombre = "Laura";
+let edad = 25
+let activo = true
+console.log(nombre)
+console.log(edad)
+console.log(activo)
+//Arreglos
+let frutas = ["manzana", "banana", "pera"];
+const catidad = [5,3,8];
+frutas.push("fresa");
+console.log(frutas[1]);
+console.log(catidad[1]);
+//funcion basica
+function multiplicar(x, y) {
+  return x * y;
+}
+console.log(multiplicar(4, 5));-->
+    <h2>Calculadora</h2>
+    <div id="diseño">
+        <form name="calculadora">
+            <input type="textfield" name="ans" value="" autocomplete="off" readonly>
+            <input type="button" value="7" onclick="document.calculadora.ans.value+='7'">
+            <input type="button" value="8" onclick="document.calculadora.ans.value+='8'">
+            <input type="button" value="9" onclick="document.calculadora.ans.value+='9'">
+            <input type="button" value="+" onclick="document.calculadora.ans.value+='+'">
+            <br>
+            <input type="button" value="4" onclick="document.calculadora.ans.value+='4'">
+            <input type="button" value="5" onclick="document.calculadora.ans.value+='5'">
+            <input type="button" value="6" onclick="document.calculadora.ans.value+='6'">
+            <input type="button" value="-" onclick="document.calculadora.ans.value+='-'">
+            <br>
+            <input type="button" value="1" onclick="document.calculadora.ans.value+='1'">
+            <input type="button" value="2" onclick="document.calculadora.ans.value+='2'">
+            <input type="button" value="3" onclick="document.calculadora.ans.value+='3'">
+            <input type="button" value="*" onclick="document.calculadora.ans.value+='*'">
+            <br>
+            <input type="button" value="0" onclick="document.calculadora.ans.value+='0'">
+            <input type="reset" value="C">    
+            <input type="button" value="=" onclick="document.calculadora.ans.value=eval(document.calculadora.ans.value)">    
+            <input type="button" value="/" onclick="document.calculadora.ans.value+='/'">    
+        </form>
+    </div>
+    <div>
+        <h2>Promedio de notas</h2>
+        <button onclick="promedio()">Calcular promedio</button>
+        <div id="resultado-promedio" style="margin-top:12px; border:1px solid #333; padding:10px; width:250px; display:none;"></div>
+        <script>
+            function promedio() {
+                let nota1 = parseFloat(prompt("Ingrese la primera nota:"));
+                let nota2 = parseFloat(prompt("Ingrese la segunda nota:"));
+                let nota3 = parseFloat(prompt("Ingrese la tercera nota:"));
+                if (isNaN(nota1) || isNaN(nota2) || isNaN(nota3)) {
+                    alert("Entrada no válida. Asegúrate de ingresar números.");
+                    return;
+                }
+                let promedio = ((nota1 + nota2 + nota3) / 3).toFixed(2);
+                const marco = document.getElementById("resultado-promedio");
+                marco.style.display = "block";
+                marco.innerHTML = `<strong>El promedio de las notas es:</strong> <span style='color:blue;'>${promedio}</span>`;
+            }
+        </script>
+        <div>
+            <h2>Gestor de Estudiantes</h2>
+            <button onclick="gestionar()">Gestionar Estudiante</button>
+            <div id="info-estudiante" style="margin-top:12px; border:1px solid #333; padding:10px; width:300px; display:none;"></div>
+            <script>
+                function gestionar() {
+                    let nombre = prompt("Ingrese el nombre del estudiante:");
+                    let edad = parseInt(prompt("Ingrese la edad del estudiante:"));
+                    let materias = parseInt(prompt("Ingrese la cantidad de materias del estudiante:"));
+                    
+                    if (!nombre || isNaN(edad) || isNaN(materias)) {   
+                        alert("Por favor ingrese todos los datos correctamente");
+                        return;
+                    }
+                    
+                    let infoHTML = `
+                        <strong>Información del Estudiante:</strong><br>
+                        <span style='color:blue;'>Nombre:</span> ${nombre}<br>
+                        <span style='color:blue;'>Edad:</span> ${edad} años<br>
+                        <span style='color:blue;'>Materias:</span> ${materias}
+                    `;
+                    
+                    const marco = document.getElementById("info-estudiante");
+                    marco.style.display = "block";
+                    marco.innerHTML = infoHTML;
+                }
+            </script>
+        </div>
+        <h2>Reto 4: arreglo</h2>
+        <button onclick="mayorMenorInteractivo()">Ingresar números y ver mayor/menor</button>
+<div id="resultado-mayormenor" style="margin-top:12px; border:1px solid #333; padding:10px; width:300px; display:none;"></div>
+<script>
+function mayorMenorInteractivo() {
+    const entrada = prompt("Ingresa los números separados por coma (ejemplo: 5,8,2,9,3):");
+    if (!entrada) return;
+    const arr = entrada.split(",").map(x => parseFloat(x.trim())).filter(x => !isNaN(x));
+    if (arr.length === 0) {
+        alert("No se ingresaron números válidos.");
+        return;
+    }
+    const mayor = Math.max(...arr);
+    const menor = Math.min(...arr);
+    const marco = document.getElementById("resultado-mayormenor");
+    marco.style.display = "block";
+    marco.innerHTML = `<strong>Mayor:</strong> ${mayor}<br><strong>Menor:</strong> ${menor}`;
+}
+</script>
+<div>
+    <h2>4. Evaluación / Autoevaluación</h2>
+<h3>Responde o discute con tu compañero:</h3>
+<br>1. ¿Por qué es mejor usar let y const en lugar de var?
+    <p>Respuesta: Debido a que la funcionalidad de var se ha vuelto obsoleta auqe avarca las funcionalidades requeridas, las demas opciones manejan mejor la ajecucion de dichas funciones.</p>
+    <br>
+2. ¿Qué diferencia hay entre == y ===?
+    <p>Respuesta: La diferencia principal es que == compara solo los valores, mientras que === compara tanto los valores como los tipos de datos. Por ejemplo, 5 == '5' es true, pero 5 === '5' es false.</p>
+    <br>
+3. ¿Qué sucede si intentas reasignar una variable declarada con const?
+    <p>Respuesta: Si intentas reasignar una variable declarada con const, obtendrás un error de tipo TypeError, ya que las variables const no pueden ser reasignadas después de su inicialización.</p>
+    <br>
+4. ¿Qué ventajas ofrece usar funciones en tu código?
+    <p>Respuesta: Las funciones ofrecen varias ventajas, como la reutilización del código, la mejora de la legibilidad y el mantenimiento del código, y la encapsulación de lógica específica, lo que facilita la organización y depuración del programa.</p>
+<br>
+5. ¿Qué tipo de dato es un arreglo en JavaScript?</p>
+    <p>Respuesta: Un arreglo en JavaScript es un tipo de dato que puede almacenar múltiples valores en una sola variable. Los arreglos son objetos que permiten almacenar una colección ordenada de elementos, los cuales pueden ser de diferentes tipos de datos, como números, cadenas, objetos, etc.</p>
+</div>
+</body>
+</html>
